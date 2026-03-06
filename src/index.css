@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body text-earth-900 bg-cream-50;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-jaggery-600 text-cream-50 font-body font-medium text-sm tracking-wide rounded-full hover:bg-jaggery-700 transition-all duration-300 hover:shadow-lg hover:shadow-jaggery-600/25 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 border border-earth-800 text-earth-900 font-body font-medium text-sm tracking-wide rounded-full hover:bg-earth-900 hover:text-cream-50 transition-all duration-300 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 text-earth-700 font-body font-medium text-sm hover:text-jaggery-600 transition-colors duration-200;
+  }
+  .card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500;
+  }
+  .section-tag {
+    @apply inline-block font-mono text-xs tracking-widest uppercase text-jaggery-600 mb-4;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl text-earth-900 leading-tight;
+  }
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 lg:px-10;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-jaggery-700 via-jaggery-500 to-earth-500 bg-clip-text text-transparent;
+  }
+  .bg-texture {
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(212,133,30,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(163,117,62,0.06) 0%, transparent 50%);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fdf8f0; }
+::-webkit-scrollbar-thumb { background: #d4851e; border-radius: 3px; }
+
+/* Page transitions */
+.page-enter { opacity: 0; transform: translateY(12px); }
+.page-enter-active { opacity: 1; transform: translateY(0); transition: all 0.4s ease; }
